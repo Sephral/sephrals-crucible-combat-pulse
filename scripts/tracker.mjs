@@ -169,7 +169,8 @@ function escalationChip(combat) {
  */
 function sourceLabel(source) {
   if ( KNOWN_SOURCES.includes(source.id) ) return _loc(`SCCP.Forecast.Sources.${source.id}`, {label: source.label});
-  return source.label;
+  // Other sources carry their own label, which may be a translation key (Crucible 0.12 names the Hexed bane that way)
+  return _loc(String(source.label ?? source.id ?? ""));
 }
 
 /**
