@@ -1,5 +1,12 @@
 {
   "SCCP": {
+    "Tips": {
+      "forecastHover": "Hover the badge beside a combatant to see the dice pool, the average and the sources of the next initiative roll.",
+      "heroismHover": "Hover the Heroism chip for the rule and the total AP of the whole fight.",
+      "escalationHover": "The escalation chip counts down to round 7. From then on the first in turn order gains Morale and the last one loses it.",
+      "heroismAlert": "When the Heroism meter is full it flashes and everyone gets a notice. Each user can change that in the module settings.",
+      "forecastVisibility": "The forecast shows unspent AP. Who may see it, you set in the module settings, for example only you or the owners."
+    },
     "LANGUAGE": {
       "default": "Follow Foundry",
       "de": "Deutsch",

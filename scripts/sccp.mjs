@@ -1,7 +1,8 @@
-import {MODULE_ID, TESTED_VERSIONS, isCrucible} from "./config.mjs";
+import {MODULE_ID, TESTED_VERSIONS, isCrucible, openSettings, setting} from "./config.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips, tipUsed} from "./tips.mjs";
 import {onUpdateCombat as recordEscalation} from "./escalation.mjs";
 import {onDeleteCombat, onUpdateCombat as watchHeroism, trackAllCombats, trackHeroism} from "./heroism.mjs";
 import {applyModuleLanguage} from "./language.mjs";
@@ -13,15 +14,45 @@ import {
 } from "./tracker.mjs";
 import {registerUsage} from "./usage.mjs";
 
+/**
+ * "Show me" of the hover tips: let the first matching chip or badge of the combat tracker pulse. The tip sits in the
+ * pulse strip, which is not inside an application element, so the library cannot search the window itself.
+ * @param {string} selector
+ */
+function pulseInTracker(selector) {
+  const target = ui.combat?.element?.querySelector(selector) ?? document.querySelector(`#combat ${selector}`);
+  if ( !target ) return;
+  target.classList.remove("sephral-tip-pulse");
+  void target.offsetWidth;
+  target.classList.add("sephral-tip-pulse");
+  setTimeout(() => target.classList.remove("sephral-tip-pulse"), 2600);
+}
+
 Hooks.once("init", () => {
   if ( !isCrucible() ) return;
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, [
+    {key: "forecastHover", text: "SCCP.Tips.forecastHover", show: () => pulseInTracker(".sccp-forecast")},
+    {key: "heroismHover", text: "SCCP.Tips.heroismHover", show: () => pulseInTracker(".sccp-heroism")},
+    {key: "escalationHover", text: "SCCP.Tips.escalationHover", show: () => pulseInTracker(".sccp-escalation")},
+    {key: "heroismAlert", text: "SCCP.Tips.heroismAlert", used: () => setting("heroismAlert") !== "notify", show: () => openSettings()},
+    {key: "forecastVisibility", text: "SCCP.Tips.forecastVisibility", player: false,
+      used: () => setting("forecastVisibility") !== "heroes", show: () => openSettings()}
+  ]);
   registerSettings();
   registerDebug();
   registerUsage(MODULE_ID, {
     features: ["heroismPoint", "escalationRecorded", "settingsGear"],
     settings: ["forecastVisibility", "heroismAlert", "forecast"]
   });
+
+  // A tip is done when the user has looked at what it points out (the tooltips of the chips and badges)
+  const hovered = {".sccp-forecast": "forecastHover", ".sccp-heroism": "heroismHover", ".sccp-escalation": "escalationHover"};
+  document.addEventListener("pointerover", event => {
+    for ( const [selector, key] of Object.entries(hovered) ) {
+      if ( event.target.closest?.(selector) ) tipUsed(MODULE_ID, key);
+    }
+  }, {passive: true});
 
   Hooks.on("renderCombatTracker", onRenderCombatTracker);
   Hooks.on("updateCombat", recordEscalation);

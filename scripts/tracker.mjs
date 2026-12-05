@@ -8,6 +8,7 @@ import {MODULE_ID, isCrucible, openSettings, setting} from "./config.mjs";
 import {
   DICE, averageRoll, canSeeForecast, countSources, dicePool, escalationState, heroismState, poolLabel, signed
 } from "./rules.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /** Ids of boon and bane sources the system adds to initiative rolls, localized by the module. */
@@ -253,6 +254,7 @@ function renderHeader(root, combat) {
     event.preventDefault();
     event.stopPropagation();
     countFeature(MODULE_ID, "settingsGear");
+    tipUsed(MODULE_ID, "settingsGear");
     openSettings();
   });
   strip.append(gear);
@@ -260,6 +262,7 @@ function renderHeader(root, combat) {
   const meter = header.querySelector(".heroism-meter");
   if ( meter ) meter.after(strip);
   else header.append(strip);
+  renderTip(strip, MODULE_ID, {where: "end"});
   if ( Date.now() < flashUntil ) applyFlash(root);
 }
 

@@ -1,5 +1,12 @@
 {
   "SCCP": {
+    "Tips": {
+      "forecastHover": "Fahr mit der Maus über das Kürzel neben einem Kämpfer: Es zeigt Würfel, Schnitt und Quellen der nächsten Initiative.",
+      "heroismHover": "Fahr über den Heldentum-Chip für die Regel und die Summe aller AP des Kampfes.",
+      "escalationHover": "Der Eskalations-Chip zählt bis Runde 7 herunter. Danach gewinnt der Erste der Zugreihenfolge Moral, der Letzte verliert sie.",
+      "heroismAlert": "Ist die Heldentum-Leiste voll, blinkt sie und alle bekommen eine Meldung. Das stellt jeder in den Moduleinstellungen um.",
+      "forecastVisibility": "Die Vorschau verrät unverbrauchte AP. Wer sie sehen darf, stellst du in den Moduleinstellungen ein, etwa nur du oder die Besitzer."
+    },
     "LANGUAGE": {
       "default": "Wie Foundry",
       "de": "Deutsch",
