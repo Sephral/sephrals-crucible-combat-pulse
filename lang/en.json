@@ -1,5 +1,8 @@
 {
   "SCCP": {
+    "Menu": {
+      "tracker": "Combat tracker"
+    },
     "Tips": {
       "forecastHover": "Hover the badge beside a combatant to see the dice pool, the average and the sources of the next initiative roll.",
       "heroismHover": "Hover the Heroism chip for the rule and the total AP of the whole fight.",

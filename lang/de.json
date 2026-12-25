@@ -1,5 +1,8 @@
 {
   "SCCP": {
+    "Menu": {
+      "tracker": "Kampftracker"
+    },
     "Tips": {
       "forecastHover": "Fahr mit der Maus über das Kürzel neben einem Kämpfer: Es zeigt Würfel, Schnitt und Quellen der nächsten Initiative.",
       "heroismHover": "Fahr über den Heldentum-Chip für die Regel und die Summe aller AP des Kampfes.",

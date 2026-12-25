@@ -2,6 +2,7 @@ import {MODULE_ID, TESTED_VERSIONS, isCrucible, openSettings, setting} from "./c
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {registerTips, tipUsed} from "./tips.mjs";
 import {onUpdateCombat as recordEscalation} from "./escalation.mjs";
 import {onDeleteCombat, onUpdateCombat as watchHeroism, trackAllCombats, trackHeroism} from "./heroism.mjs";
@@ -31,6 +32,7 @@ function pulseInTracker(selector) {
 Hooks.once("init", () => {
   if ( !isCrucible() ) return;
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{id: "tracker", title: "SCCP.Menu.tracker", icon: "fa-solid fa-heart-pulse", category: "table", order: 60, open: () => ui.combat.renderPopout()}]});
   registerTips(MODULE_ID, [
     {key: "forecastHover", text: "SCCP.Tips.forecastHover", show: () => pulseInTracker(".sccp-forecast")},
     {key: "heroismHover", text: "SCCP.Tips.heroismHover", show: () => pulseInTracker(".sccp-heroism")},
